@@ -20,7 +20,7 @@ class CategoryController extends Controller
 
         return Category::where('name', 'like', "%{$search}%")
             ->latest('id')
-            ->paginate(10);
+            ->paginate(min((int) $request->query('per_page', 10), 100));
     }
 
     public function store(CategoryRequest $request): JsonResponse
