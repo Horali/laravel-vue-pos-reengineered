@@ -1,7 +1,10 @@
 <?php
 
+use App\Http\Controllers\Api\Master\CategoryController;
 use App\Http\Controllers\Api\Master\CustomerController;
+use App\Http\Controllers\Api\Master\DiscountController;
 use App\Http\Controllers\Api\Master\ProductController;
+use App\Http\Controllers\Api\Master\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -25,5 +28,16 @@ Route::middleware('level:Admin,Kasir')->group(function () {
 });
 
 Route::middleware('level:Admin')->group(function () {
-    //
+    // Update uses POST (not PUT) because PHP cannot read multipart form data on PUT (photo upload).
+    foreach (['category' => CategoryController::class, 'product' => ProductController::class, 'user' => UserController::class, 'customer' => CustomerController::class] as $name => $controller) {
+        Route::get($name, [$controller, 'index']);
+        Route::post($name, [$controller, 'store']);
+        Route::get("{$name}/{{$name}}", [$controller, 'show'])->whereNumber($name);
+        Route::post("{$name}/{{$name}}", [$controller, 'update'])->whereNumber($name);
+        Route::delete("{$name}/{{$name}}", [$controller, 'destroy'])->whereNumber($name);
+    }
+
+    Route::get('discount', [DiscountController::class, 'index']);
+    Route::post('discount', [DiscountController::class, 'store']);
+    Route::delete('discount/{discount}', [DiscountController::class, 'destroy']);
 });
