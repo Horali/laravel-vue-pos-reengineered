@@ -80,6 +80,8 @@ class UserTest extends MasterTestCase
     {
         $kasir = User::where('username', 'kasir')->first();
         $admin = User::where('username', 'admin')->first();
+        // The delete removes the user's image file, so do not point at a seed image.
+        $kasir->update(['image_name' => null]);
 
         $this->deleteJson("/api/v1/user/{$admin->id}")->assertUnprocessable();
         $this->deleteJson("/api/v1/user/{$kasir->id}")->assertOk();
