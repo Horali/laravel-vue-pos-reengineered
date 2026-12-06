@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Api\Master\CustomerController;
+use App\Http\Controllers\Api\Master\ProductController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -18,7 +20,8 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::middleware('level:Admin,Kasir')->group(function () {
-    //
+    Route::get('product/search', [ProductController::class, 'search']);
+    Route::get('customer/all', [CustomerController::class, 'all']);
 });
 
 Route::middleware('level:Admin')->group(function () {
