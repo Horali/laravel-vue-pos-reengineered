@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 |   GET  transaction/history/all?search=   -> all orders with cashier
 |   GET  admin/home                        -> dashboard numbers
 |   GET  report                            -> report totals and 7-day chart
-|   GET  report/pdf/{transactions|products|users} -> PDF download
+|   GET  report/pdf_transaction, report/pdf_products, report/pdf_users -> PDF download (stream, B-10)
 */
 
 Route::middleware('level:Admin,Kasir')->group(function () {
