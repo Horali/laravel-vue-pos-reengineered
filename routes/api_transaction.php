@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\Api\Transaction\DashboardController;
+use App\Http\Controllers\Api\Transaction\PaymentMethodController;
+use App\Http\Controllers\Api\Transaction\ReportController;
+use App\Http\Controllers\Api\Transaction\TransactionController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -19,9 +23,20 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::middleware('level:Admin,Kasir')->group(function () {
-    //
+    Route::get('payment-method', [PaymentMethodController::class, 'index']);
+
+    Route::post('transaction/new', [TransactionController::class, 'store']);
+    Route::get('transaction/history', [TransactionController::class, 'history']);
+    Route::get('transaction/invoice/{invoice}', [TransactionController::class, 'invoice']);
 });
 
 Route::middleware('level:Admin')->group(function () {
-    //
+    Route::get('transaction/history/all', [TransactionController::class, 'allHistory']);
+
+    Route::get('admin/home', [DashboardController::class, 'index']);
+
+    Route::get('report', [ReportController::class, 'index']);
+    Route::get('report/pdf_transaction', [ReportController::class, 'transactions']);
+    Route::get('report/pdf_products', [ReportController::class, 'products']);
+    Route::get('report/pdf_users', [ReportController::class, 'users']);
 });
