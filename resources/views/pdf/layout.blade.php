@@ -26,7 +26,7 @@
 <body>
     <div class="header">
         <h1>@yield('title')</h1>
-        <p>{{ config('app.name') }} &middot; Dicetak {{ now()->translatedFormat('d F Y H:i') }}</p>
+        <p>{{ config('app.name') }} &middot; Dicetak {{ now()->locale('id')->translatedFormat('d F Y H:i') }}</p>
     </div>
 
     @yield('content')

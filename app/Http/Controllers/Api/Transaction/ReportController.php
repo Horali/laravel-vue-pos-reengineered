@@ -62,6 +62,7 @@ class ReportController extends Controller
     private function download(string $view, array $data, string $name, string $orientation = 'portrait'): Response
     {
         return Pdf::loadView($view, $data)
+            ->setOption('isFontSubsettingEnabled', true)
             ->setPaper('a4', $orientation)
             ->download($name.'-'.now()->format('Y-m-d').'.pdf');
     }
