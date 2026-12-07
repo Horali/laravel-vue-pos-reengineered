@@ -5,13 +5,16 @@ import DataPagination from '@/components/DataPagination.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import SearchInput from '@/components/SearchInput.vue';
 import { imageUrl } from '@/lib/format';
+import { useAuthStore } from '@/stores/auth';
 import ImageField from './ImageField.vue';
 import { useResource } from './useResource';
 
+const auth = useAuthStore();
 const empty = () => ({ name: '', username: '', email: '', phone: '', address: '', level: 'Kasir', password: '', photo: null });
 
+// After editing your own account, the top bar shows the new name and photo at once.
 const { items, meta, search, page, loading, modalOpen, editingId, form, errors, saving, openCreate, openEdit, save, remove } =
-    useResource('user', 'Pengguna', empty);
+    useResource('user', 'Pengguna', empty, { afterSave: (saved) => saved.id === auth.user?.id && auth.reloadUser() });
 </script>
 
 <template>
