@@ -55,6 +55,20 @@ class ProductTest extends MasterTestCase
         $this->assertDatabaseHas('products', ['id' => $id, 'slug' => 'choco-baru', 'ppn' => 15, 'name' => 'Choco Baru']);
     }
 
+    public function test_a_new_photo_keeps_an_image_file_that_another_product_still_uses(): void
+    {
+        // TestPPN and Tabel Periodik share one seed image, like in the original data.
+        $shared = Product::where('code', 'TAB1')->value('image_name');
+        $testPpn = Product::where('code', 'TestPPN')->first();
+        $this->assertSame($shared, $testPpn->image_name);
+
+        $updated = $this->post("/api/v1/product/{$testPpn->id}", $this->payload(['code' => 'TestPPN', 'photo' => $this->photo()]), ['Accept' => 'application/json'])
+            ->assertOk()->json();
+        $this->track('products', $updated['image_name']);
+
+        $this->assertFileExists(public_path("images/products/{$shared}"));
+    }
+
     public function test_show_and_soft_delete(): void
     {
         $id = Product::where('code', 'CHO1')->value('id');
