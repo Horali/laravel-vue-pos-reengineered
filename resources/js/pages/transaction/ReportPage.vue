@@ -50,9 +50,12 @@ async function downloadPdf(key) {
         const response = await http.get(`report/pdf_${key}`, { responseType: 'blob' });
         const name = response.headers['content-disposition']?.match(/filename="?([^";]+)"?/)?.[1] ?? `${key}.pdf`;
         const url = URL.createObjectURL(response.data);
-        const link = Object.assign(document.createElement('a'), { href: url, download: name });
+        const link = Object.assign(document.createElement('a'), { href: url, download: name, hidden: true });
+        document.body.append(link);
         link.click();
-        URL.revokeObjectURL(url);
+        link.remove();
+        // Some browsers start the download after click() returns, so the URL stays valid a little longer.
+        setTimeout(() => URL.revokeObjectURL(url), 10_000);
     } catch {
         notifyError('PDF gagal dibuat.');
     } finally {
