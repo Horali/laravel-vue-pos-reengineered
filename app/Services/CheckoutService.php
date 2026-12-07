@@ -91,7 +91,10 @@ class CheckoutService
     private function priceLines(array $cart, Collection $products): Collection
     {
         return collect($cart)->map(function (array $item) use ($products) {
-            $product = $products[$item['id']];
+            // The request checks the ids, but a product can still be deleted before the row lock.
+            $product = $products[$item['id']] ?? throw ValidationException::withMessages([
+                'cart' => 'Produk di keranjang sudah dihapus. Hapus dari keranjang lalu coba lagi.',
+            ]);
             $quantity = (int) $item['quantity'];
 
             if ($quantity > $product->stock) {

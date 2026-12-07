@@ -5,6 +5,8 @@ namespace Tests\Feature\Transaction;
 use App\Models\Customer;
 use App\Models\Order;
 use App\Models\PaymentMethod;
+use App\Services\CheckoutService;
+use Illuminate\Validation\ValidationException;
 
 class CheckoutTest extends TransactionTestCase
 {
@@ -120,6 +122,22 @@ class CheckoutTest extends TransactionTestCase
 
         $this->postJson('/api/v1/transaction/new', ['cart' => $this->cart(['NIN1' => 0]), 'bayar' => 50000])
             ->assertJsonValidationErrors('cart.0.quantity');
+    }
+
+    public function test_a_product_deleted_after_validation_is_rejected_and_nothing_is_saved(): void
+    {
+        $cart = $this->cart(['NIN1' => 1, 'TAB1' => 1]);
+        $this->product('TAB1')->delete();
+
+        try {
+            app(CheckoutService::class)->checkout($this->user('kasir'), $cart, 100_000, null, null);
+            $this->fail('The checkout did not stop.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('cart', $exception->errors());
+        }
+
+        $this->assertSame(0, Order::count());
+        $this->assertSame(40, $this->product('NIN1')->stock);
     }
 
     public function test_a_guest_cannot_check_out(): void
