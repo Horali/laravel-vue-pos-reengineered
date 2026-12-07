@@ -22,6 +22,8 @@ class AuthController extends Controller
             ]);
         }
 
+        $this->deleteExpiredTokens($user);
+
         return response()->json([
             'access_token' => $user->createToken('pos')->plainTextToken,
             'token_type' => 'Bearer',
@@ -39,5 +41,15 @@ class AuthController extends Controller
         $request->user()->currentAccessToken()->delete();
 
         return response()->json(['message' => 'Logout berhasil.']);
+    }
+
+    /** Every login adds a token, so the expired ones of this user are removed here. */
+    private function deleteExpiredTokens(User $user): void
+    {
+        $minutes = config('sanctum.expiration');
+
+        if ($minutes) {
+            $user->tokens()->where('created_at', '<', now()->subMinutes($minutes))->delete();
+        }
     }
 }

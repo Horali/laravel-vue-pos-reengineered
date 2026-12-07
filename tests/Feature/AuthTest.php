@@ -49,6 +49,31 @@ class AuthTest extends TestCase
         $this->assertDatabaseCount('personal_access_tokens', 0);
     }
 
+    public function test_an_expired_token_is_rejected(): void
+    {
+        User::factory()->create(['username' => 'kasir1', 'password' => 'secret123']);
+        $token = $this->postJson('/api/v1/auth/login', ['username' => 'kasir1', 'password' => 'secret123'])->json('access_token');
+
+        $this->travel(config('sanctum.expiration') + 1)->minutes();
+
+        $this->getJson('/api/v1/auth/user', ['Authorization' => "Bearer {$token}"])->assertUnauthorized();
+    }
+
+    public function test_login_deletes_the_expired_tokens_of_the_user(): void
+    {
+        $user = User::factory()->create(['username' => 'kasir1', 'password' => 'secret123']);
+        $other = User::factory()->create();
+        $user->createToken('old');
+        $other->createToken('old');
+
+        $this->travel(config('sanctum.expiration') + 1)->minutes();
+        $user->createToken('recent');
+        $this->postJson('/api/v1/auth/login', ['username' => 'kasir1', 'password' => 'secret123'])->assertOk();
+
+        $this->assertSame(['recent', 'pos'], $user->tokens()->orderBy('id')->pluck('name')->all());
+        $this->assertSame(1, $other->tokens()->count());
+    }
+
     public function test_level_middleware_blocks_kasir_from_admin_routes(): void
     {
         Route::middleware(['api', 'auth:sanctum', 'level:Admin'])->get('/api/test-admin-only', fn () => 'ok');
