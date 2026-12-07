@@ -77,6 +77,24 @@ class UserTest extends MasterTestCase
             ->assertUnprocessable()->assertJsonValidationErrors('username');
     }
 
+    public function test_update_keeps_your_own_level_but_may_change_another_users_level(): void
+    {
+        $admin = User::where('username', 'admin')->first();
+        $kasir = User::where('username', 'kasir')->first();
+
+        $this->postJson("/api/v1/user/{$admin->id}", $this->payload(['username' => 'admin', 'email' => 'admin@gmail.com', 'level' => 'Kasir']))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['level' => 'Anda tidak bisa mengubah level akun sendiri.']);
+        $this->assertSame('Admin', $admin->refresh()->level);
+
+        $this->postJson("/api/v1/user/{$admin->id}", $this->payload(['username' => 'admin', 'email' => 'admin@gmail.com', 'level' => 'Admin', 'name' => 'Admin Baru']))
+            ->assertOk();
+
+        $this->postJson("/api/v1/user/{$kasir->id}", $this->payload(['username' => 'kasir', 'email' => 'kasir@gmail.com', 'level' => 'Admin']))
+            ->assertOk();
+        $this->assertSame('Admin', $kasir->refresh()->level);
+    }
+
     public function test_destroy_deletes_a_user_but_not_yourself(): void
     {
         $kasir = User::where('username', 'kasir')->first();
