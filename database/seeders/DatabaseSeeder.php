@@ -15,5 +15,10 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             ProductSeeder::class,
         ]);
+
+        // Sample sales for the dashboard. Tests start without orders.
+        if (! app()->runningUnitTests()) {
+            $this->call(OrderSeeder::class);
+        }
     }
 }
