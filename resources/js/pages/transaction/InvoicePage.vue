@@ -46,7 +46,7 @@ function print() {
     <div v-if="notFound" class="card p-10 text-center text-slate-500">Invoice tidak ditemukan.</div>
     <div v-else-if="!order" class="card p-10 text-center text-slate-400">Memuat...</div>
 
-    <div v-else id="invoice" class="card mx-auto max-w-3xl p-8">
+    <div v-else id="invoice" class="card mx-auto max-w-3xl p-5 sm:p-8">
         <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-6">
             <div class="flex items-center gap-3">
                 <span class="flex size-10 items-center justify-center rounded-xl bg-brand-600 text-lg font-bold text-white">P</span>
@@ -83,24 +83,26 @@ function print() {
         </div>
 
         <h2 class="mb-3 font-semibold text-slate-900">Ringkasan Pesanan</h2>
-        <table class="data-table">
-            <thead>
-                <tr>
-                    <th>Barang</th>
-                    <th class="text-right">Harga</th>
-                    <th class="text-center">Jumlah</th>
-                    <th class="text-right">Total</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr v-for="line in lines" :key="line.id">
-                    <td>{{ line.name }}</td>
-                    <td class="text-right">{{ formatRupiah(line.unitPrice) }}</td>
-                    <td class="text-center">{{ line.quantity }}</td>
-                    <td class="text-right">{{ formatRupiah(line.total) }}</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="overflow-x-auto">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Barang</th>
+                        <th class="text-right">Harga</th>
+                        <th class="text-center">Jumlah</th>
+                        <th class="text-right">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="line in lines" :key="line.id">
+                        <td>{{ line.name }}</td>
+                        <td class="text-right">{{ formatRupiah(line.unitPrice) }}</td>
+                        <td class="text-center">{{ line.quantity }}</td>
+                        <td class="text-right">{{ formatRupiah(line.total) }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
         <dl class="ml-auto mt-4 grid max-w-xs grid-cols-2 gap-y-2 text-sm">
             <dt class="text-slate-500">Subtotal</dt>
