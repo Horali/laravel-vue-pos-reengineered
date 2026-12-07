@@ -49,38 +49,38 @@ const { items, meta, search, page, loading, modalOpen, editingId, form, errors, 
     <BaseModal v-model="modalOpen" :title="editingId ? 'Ubah Customer' : 'Tambah Customer'" size="max-w-2xl">
         <form id="customer-form" class="grid gap-4 sm:grid-cols-2" @submit.prevent="save">
             <div>
-                <label class="label">Nama</label>
-                <input v-model="form.name" class="input" />
+                <label class="label" for="customer-name">Nama</label>
+                <input id="customer-name" v-model="form.name" class="input" />
                 <p v-if="errors.name" class="field-error">{{ errors.name }}</p>
             </div>
             <div>
-                <label class="label">Email</label>
-                <input v-model="form.email" type="email" class="input" />
+                <label class="label" for="customer-email">Email</label>
+                <input id="customer-email" v-model="form.email" type="email" class="input" />
                 <p v-if="errors.email" class="field-error">{{ errors.email }}</p>
             </div>
             <div>
-                <label class="label">Telepon</label>
-                <input v-model="form.phone" class="input" />
+                <label class="label" for="customer-phone">Telepon</label>
+                <input id="customer-phone" v-model="form.phone" class="input" />
                 <p v-if="errors.phone" class="field-error">{{ errors.phone }}</p>
             </div>
             <div>
-                <label class="label">Role</label>
-                <select v-model="form.role" class="input"><option v-for="role in ROLES" :key="role">{{ role }}</option></select>
+                <label class="label" for="customer-role">Role</label>
+                <select id="customer-role" v-model="form.role" class="input"><option v-for="role in ROLES" :key="role">{{ role }}</option></select>
                 <p v-if="errors.role" class="field-error">{{ errors.role }}</p>
             </div>
             <div class="sm:col-span-2">
-                <label class="label">Alamat</label>
-                <textarea v-model="form.alamat" rows="2" class="input"></textarea>
+                <label class="label" for="customer-alamat">Alamat</label>
+                <textarea id="customer-alamat" v-model="form.alamat" rows="2" class="input"></textarea>
                 <p v-if="errors.alamat" class="field-error">{{ errors.alamat }}</p>
             </div>
             <div>
-                <label class="label">Kota</label>
-                <input v-model="form.kota" class="input" />
+                <label class="label" for="customer-kota">Kota</label>
+                <input id="customer-kota" v-model="form.kota" class="input" />
                 <p v-if="errors.kota" class="field-error">{{ errors.kota }}</p>
             </div>
             <div>
-                <label class="label">Provinsi</label>
-                <input v-model="form.provinsi" class="input" />
+                <label class="label" for="customer-provinsi">Provinsi</label>
+                <input id="customer-provinsi" v-model="form.provinsi" class="input" />
                 <p v-if="errors.provinsi" class="field-error">{{ errors.provinsi }}</p>
             </div>
             <div class="sm:col-span-2"><ImageField v-model="form.photo" :error="errors.photo" /></div>

@@ -53,38 +53,38 @@ const { items, meta, search, page, loading, modalOpen, editingId, form, errors, 
     <BaseModal v-model="modalOpen" :title="editingId ? 'Ubah Pengguna' : 'Tambah Pengguna'" size="max-w-2xl">
         <form id="user-form" class="grid gap-4 sm:grid-cols-2" @submit.prevent="save">
             <div>
-                <label class="label">Nama</label>
-                <input v-model="form.name" class="input" />
+                <label class="label" for="user-name">Nama</label>
+                <input id="user-name" v-model="form.name" class="input" />
                 <p v-if="errors.name" class="field-error">{{ errors.name }}</p>
             </div>
             <div>
-                <label class="label">Username</label>
-                <input v-model="form.username" class="input" autocomplete="off" />
+                <label class="label" for="user-username">Username</label>
+                <input id="user-username" v-model="form.username" class="input" autocomplete="off" />
                 <p v-if="errors.username" class="field-error">{{ errors.username }}</p>
             </div>
             <div>
-                <label class="label">Email</label>
-                <input v-model="form.email" type="email" class="input" />
+                <label class="label" for="user-email">Email</label>
+                <input id="user-email" v-model="form.email" type="email" class="input" />
                 <p v-if="errors.email" class="field-error">{{ errors.email }}</p>
             </div>
             <div>
-                <label class="label">Telepon</label>
-                <input v-model="form.phone" class="input" />
+                <label class="label" for="user-phone">Telepon</label>
+                <input id="user-phone" v-model="form.phone" class="input" />
                 <p v-if="errors.phone" class="field-error">{{ errors.phone }}</p>
             </div>
             <div>
-                <label class="label">Level</label>
-                <select v-model="form.level" class="input"><option>Admin</option><option>Kasir</option></select>
+                <label class="label" for="user-level">Level</label>
+                <select id="user-level" v-model="form.level" class="input"><option>Admin</option><option>Kasir</option></select>
                 <p v-if="errors.level" class="field-error">{{ errors.level }}</p>
             </div>
             <div>
-                <label class="label">Password <span v-if="editingId" class="font-normal text-slate-400">(kosongkan jika tidak diubah)</span></label>
-                <input v-model="form.password" type="password" class="input" autocomplete="new-password" />
+                <label class="label" for="user-password">Password <span v-if="editingId" class="font-normal text-slate-400">(kosongkan jika tidak diubah)</span></label>
+                <input id="user-password" v-model="form.password" type="password" class="input" autocomplete="new-password" />
                 <p v-if="errors.password" class="field-error">{{ errors.password }}</p>
             </div>
             <div class="sm:col-span-2">
-                <label class="label">Alamat</label>
-                <textarea v-model="form.address" rows="2" class="input"></textarea>
+                <label class="label" for="user-address">Alamat</label>
+                <textarea id="user-address" v-model="form.address" rows="2" class="input"></textarea>
                 <p v-if="errors.address" class="field-error">{{ errors.address }}</p>
             </div>
             <div class="sm:col-span-2"><ImageField v-model="form.photo" :error="errors.photo" /></div>

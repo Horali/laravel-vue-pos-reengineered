@@ -132,8 +132,8 @@ async function remove(item) {
     <BaseModal v-model="modalOpen" title="Tambah Diskon">
         <form id="discount-form" class="space-y-4" @submit.prevent="save">
             <div class="relative">
-                <label class="label">Nama / kode produk</label>
-                <input v-model="form.product_code" class="input" placeholder="Cari kode atau nama produk" autocomplete="off" />
+                <label class="label" for="discount-product-code">Nama / kode produk</label>
+                <input id="discount-product-code" v-model="form.product_code" class="input" placeholder="Cari kode atau nama produk" autocomplete="off" />
                 <ul v-if="suggestions.length" class="absolute z-10 mt-1 w-full overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lg">
                     <li v-for="product in suggestions" :key="product.id">
                         <button type="button" class="flex w-full items-center gap-3 px-3 py-2 text-left text-sm hover:bg-slate-50" @click="pickProduct(product)">
@@ -145,8 +145,8 @@ async function remove(item) {
                 <p v-if="errors.product_code" class="field-error">{{ errors.product_code }}</p>
             </div>
             <div>
-                <label class="label">Diskon (%)</label>
-                <input v-model="form.amount" type="number" min="0" max="100" step="0.01" class="input" />
+                <label class="label" for="discount-amount">Diskon (%)</label>
+                <input id="discount-amount" v-model="form.amount" type="number" min="0" max="100" step="0.01" class="input" />
                 <p v-if="errors.amount" class="field-error">{{ errors.amount }}</p>
             </div>
             <p class="text-xs text-slate-500">Jika produk sudah punya diskon, nilainya diganti.</p>

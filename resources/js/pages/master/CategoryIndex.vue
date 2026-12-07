@@ -44,13 +44,13 @@ const { items, meta, search, page, loading, modalOpen, editingId, form, errors, 
     <BaseModal v-model="modalOpen" :title="editingId ? 'Ubah Kategori' : 'Tambah Kategori'">
         <form id="category-form" class="space-y-4" @submit.prevent="save">
             <div>
-                <label class="label">Nama</label>
-                <input v-model="form.name" class="input" />
+                <label class="label" for="category-name">Nama</label>
+                <input id="category-name" v-model="form.name" class="input" />
                 <p v-if="errors.name" class="field-error">{{ errors.name }}</p>
             </div>
             <div>
-                <label class="label">Deskripsi</label>
-                <textarea v-model="form.description" rows="3" class="input"></textarea>
+                <label class="label" for="category-description">Deskripsi</label>
+                <textarea id="category-description" v-model="form.description" rows="3" class="input"></textarea>
                 <p v-if="errors.description" class="field-error">{{ errors.description }}</p>
             </div>
             <ImageField v-model="form.photo" :error="errors.photo" :required="!editingId" />

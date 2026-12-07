@@ -61,42 +61,42 @@ onMounted(async () => {
     <BaseModal v-model="modalOpen" :title="editingId ? 'Ubah Produk' : 'Tambah Produk'" size="max-w-2xl">
         <form id="product-form" class="grid gap-4 sm:grid-cols-2" @submit.prevent="save">
             <div>
-                <label class="label">Nama</label>
-                <input v-model="form.name" class="input" />
+                <label class="label" for="product-name">Nama</label>
+                <input id="product-name" v-model="form.name" class="input" />
                 <p v-if="errors.name" class="field-error">{{ errors.name }}</p>
             </div>
             <div>
-                <label class="label">Kode</label>
-                <input v-model="form.code" class="input" />
+                <label class="label" for="product-code">Kode</label>
+                <input id="product-code" v-model="form.code" class="input" />
                 <p v-if="errors.code" class="field-error">{{ errors.code }}</p>
             </div>
             <div class="sm:col-span-2">
-                <label class="label">Kategori</label>
-                <select v-model="form.category_id" class="input">
+                <label class="label" for="product-category-id">Kategori</label>
+                <select id="product-category-id" v-model="form.category_id" class="input">
                     <option value="" disabled>Pilih kategori</option>
                     <option v-for="category in categories" :key="category.id" :value="category.id">{{ category.name }}</option>
                 </select>
                 <p v-if="errors.category_id" class="field-error">{{ errors.category_id }}</p>
             </div>
             <div>
-                <label class="label">Harga (Rp)</label>
-                <input v-model="form.price" type="number" min="0" class="input" />
+                <label class="label" for="product-price">Harga (Rp)</label>
+                <input id="product-price" v-model="form.price" type="number" min="0" class="input" />
                 <p v-if="errors.price" class="field-error">{{ errors.price }}</p>
             </div>
             <div>
-                <label class="label">PPN (%)</label>
-                <input v-model="form.ppn" type="number" min="0" max="100" step="0.01" class="input" />
+                <label class="label" for="product-ppn">PPN (%)</label>
+                <input id="product-ppn" v-model="form.ppn" type="number" min="0" max="100" step="0.01" class="input" />
                 <p v-if="errors.ppn" class="field-error">{{ errors.ppn }}</p>
             </div>
             <div>
-                <label class="label">Stok</label>
-                <input v-model="form.stock" type="number" min="0" class="input" />
+                <label class="label" for="product-stock">Stok</label>
+                <input id="product-stock" v-model="form.stock" type="number" min="0" class="input" />
                 <p v-if="errors.stock" class="field-error">{{ errors.stock }}</p>
             </div>
             <ImageField v-model="form.photo" :error="errors.photo" :required="!editingId" />
             <div class="sm:col-span-2">
-                <label class="label">Deskripsi</label>
-                <textarea v-model="form.description" rows="3" class="input"></textarea>
+                <label class="label" for="product-description">Deskripsi</label>
+                <textarea id="product-description" v-model="form.description" rows="3" class="input"></textarea>
                 <p v-if="errors.description" class="field-error">{{ errors.description }}</p>
             </div>
         </form>
