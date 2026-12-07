@@ -24,6 +24,13 @@ class CategoryTest extends MasterTestCase
         $this->getJson('/api/v1/category?search=Bulk 12')->assertOk()->assertJsonCount(1, 'data');
     }
 
+    public function test_per_page_falls_back_to_10_and_stops_at_100(): void
+    {
+        $this->getJson('/api/v1/category?per_page=-1')->assertOk()->assertJsonPath('per_page', 10);
+        $this->getJson('/api/v1/category?per_page=0')->assertOk()->assertJsonPath('per_page', 10);
+        $this->getJson('/api/v1/category?per_page=500')->assertOk()->assertJsonPath('per_page', 100);
+    }
+
     public function test_store_requires_a_photo(): void
     {
         $this->postJson('/api/v1/category', ['name' => 'Baju', 'description' => 'Pakaian'])
