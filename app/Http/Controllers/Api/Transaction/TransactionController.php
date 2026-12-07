@@ -60,7 +60,7 @@ class TransactionController extends Controller
 
         return Order::with(['details.product:id,name', 'customer:id,name'])
             ->when($search !== '', fn (Builder $query) => $query->where(fn (Builder $query) => $query
-                ->where('invoice', 'like', "%{$search}%")
+                ->whereContains('invoice', $search)
                 ->when(ctype_digit($orderNumber), fn (Builder $query) => $query->orWhere('id', (int) $orderNumber))))
             ->latest('id');
     }

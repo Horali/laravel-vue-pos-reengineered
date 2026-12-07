@@ -25,8 +25,8 @@ class ProductController extends Controller
 
         $products = Product::with('discount:id,product_id,amount,status')
             ->where(fn ($query) => $query
-                ->where('name', 'like', "%{$search}%")
-                ->orWhere('code', 'like', "%{$search}%"))
+                ->whereContains('name', $search)
+                ->orWhereContains('code', $search))
             ->orderBy('name')
             ->limit(5)
             ->get(['id', 'name', 'code', 'price', 'ppn', 'stock', 'image_name']);
@@ -40,8 +40,8 @@ class ProductController extends Controller
 
         return Product::with(['category' => self::category(...)])
             ->where(fn ($query) => $query
-                ->where('name', 'like', "%{$search}%")
-                ->orWhere('code', 'like', "%{$search}%"))
+                ->whereContains('name', $search)
+                ->orWhereContains('code', $search))
             ->latest('id')
             ->paginate(10);
     }
