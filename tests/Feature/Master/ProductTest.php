@@ -78,6 +78,17 @@ class ProductTest extends MasterTestCase
         $this->assertFileExists(public_path("images/products/{$shared}"));
     }
 
+    public function test_index_and_show_keep_the_name_of_a_deleted_category(): void
+    {
+        $this->deleteJson('/api/v1/category/1')->assertOk();
+        $id = Product::where('code', 'CHO1')->value('id');
+
+        $this->getJson('/api/v1/product?search=CHO1')
+            ->assertJsonPath('data.0.category.id', 1)
+            ->assertJsonPath('data.0.category.deleted_at', fn ($value) => $value !== null);
+        $this->getJson("/api/v1/product/{$id}")->assertJsonPath('category.id', 1);
+    }
+
     public function test_show_and_soft_delete(): void
     {
         $id = Product::where('code', 'CHO1')->value('id');

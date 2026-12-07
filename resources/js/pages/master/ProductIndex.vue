@@ -39,7 +39,10 @@ onMounted(async () => {
                     <tr v-for="item in items" :key="item.id">
                         <td><img :src="imageUrl('products', item.image_name)" alt="" class="h-12 w-12 rounded-lg object-cover" /></td>
                         <td><div class="font-medium text-slate-900">{{ item.name }}</div><div class="text-xs text-slate-500">{{ item.code }}</div></td>
-                        <td>{{ item.category?.name }}</td>
+                        <td>
+                            {{ item.category?.name ?? '-' }}
+                            <span v-if="item.category?.deleted_at" class="text-xs text-rose-600">(dihapus)</span>
+                        </td>
                         <td>{{ formatRupiah(item.price) }}</td>
                         <td>{{ item.ppn }}%</td>
                         <td><span class="badge" :class="item.stock > 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'">{{ item.stock }}</span></td>
