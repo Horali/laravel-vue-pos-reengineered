@@ -28,6 +28,12 @@ export const useAuthStore = defineStore('auth', {
             this.user = data.data;
         },
 
+        /** Loads the user again, for example after the user edited their own account. */
+        async reloadUser() {
+            const { data } = await http.get('/auth/user');
+            this.user = data.data;
+        },
+
         hasLevel(levels) {
             return !levels || levels.includes(this.user?.level);
         },

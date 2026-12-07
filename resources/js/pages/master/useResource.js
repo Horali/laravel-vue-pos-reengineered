@@ -5,8 +5,9 @@ import { confirmDelete, notifyError, notifySuccess } from '@/lib/alert';
 /**
  * List + search + pagination + create/update/delete for one master data resource.
  * `path` is the API path, for example 'category'. `empty()` gives a blank form object.
+ * `afterSave(saved)` (optional) runs after a create or update with the saved record.
  */
-export function useResource(path, label, empty) {
+export function useResource(path, label, empty, { afterSave } = {}) {
     const items = ref([]);
     const meta = ref(null);
     const search = ref('');
@@ -67,10 +68,10 @@ export function useResource(path, label, empty) {
         errors.value = {};
         try {
             const url = editingId.value ? `${path}/${editingId.value}` : path;
-            await http.post(url, toFormData(form));
+            const { data } = await http.post(url, toFormData(form));
             modalOpen.value = false;
             notifySuccess(`${label} disimpan.`);
-            await load();
+            await Promise.all([load(), afterSave?.(data)]);
         } catch (error) {
             if (error.response?.status === 422) {
                 errors.value = validationErrors(error);
