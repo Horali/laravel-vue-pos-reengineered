@@ -13,7 +13,8 @@ class ProductRequest extends FormRequest
 
         return [
             'name' => ['required', 'string', 'max:255'],
-            'code' => ['required', 'string', 'max:255', Rule::unique('products', 'code')->ignore($product)->whereNull('deleted_at')],
+            // Deleted products keep their code (products.code is unique), so they count here too.
+            'code' => ['required', 'string', 'max:255', Rule::unique('products', 'code')->ignore($product)],
             'category_id' => ['required', Rule::exists('categories', 'id')->whereNull('deleted_at')],
             'description' => ['required', 'string'],
             'price' => ['required', 'numeric', 'min:0'],
@@ -21,5 +22,10 @@ class ProductRequest extends FormRequest
             'stock' => ['required', 'integer', 'min:0'],
             'photo' => [$product ? 'nullable' : 'required', 'image', 'max:2048'],
         ];
+    }
+
+    public function messages(): array
+    {
+        return ['code.unique' => 'Kode ini sudah dipakai produk lain, juga produk yang sudah dihapus.'];
     }
 }
