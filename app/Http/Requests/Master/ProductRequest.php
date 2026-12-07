@@ -26,6 +26,9 @@ class ProductRequest extends FormRequest
 
     public function messages(): array
     {
-        return ['code.unique' => 'Kode ini sudah dipakai produk lain, juga produk yang sudah dihapus.'];
+        return [
+            'code.unique' => 'Kode ini sudah dipakai produk lain, juga produk yang sudah dihapus.',
+            'category_id.exists' => 'Kategori ini sudah dihapus, pilih kategori lain.',
+        ];
     }
 }

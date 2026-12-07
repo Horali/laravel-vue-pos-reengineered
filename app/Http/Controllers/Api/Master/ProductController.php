@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Master\ProductRequest;
 use App\Models\Product;
 use App\Support\ImageUpload;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -37,7 +38,7 @@ class ProductController extends Controller
     {
         $search = (string) $request->query('search', '');
 
-        return Product::with('category:id,name')
+        return Product::with(['category' => self::category(...)])
             ->where(fn ($query) => $query
                 ->where('name', 'like', "%{$search}%")
                 ->orWhere('code', 'like', "%{$search}%"))
@@ -54,12 +55,12 @@ class ProductController extends Controller
             'image_name' => ImageUpload::store($request->file('photo'), self::FOLDER),
         ]);
 
-        return response()->json($product->load('category:id,name'), 201);
+        return response()->json($product->load(['category' => self::category(...)]), 201);
     }
 
     public function show(Product $product): Product
     {
-        return $product->load('category:id,name');
+        return $product->load(['category' => self::category(...)]);
     }
 
     public function update(ProductRequest $request, Product $product): Product
@@ -69,7 +70,7 @@ class ProductController extends Controller
             'image_name' => ImageUpload::replace($request->file('photo'), self::FOLDER, $product->image_name),
         ]);
 
-        return $product->load('category:id,name');
+        return $product->load(['category' => self::category(...)]);
     }
 
     /** Soft delete: old order details still point to this product. */
@@ -78,6 +79,12 @@ class ProductController extends Controller
         $product->delete();
 
         return response()->json(['message' => 'Produk dihapus.']);
+    }
+
+    /** The product's category, also when it was deleted; deleted_at lets the page mark it. */
+    private static function category(BelongsTo $query): void
+    {
+        $query->withTrashed()->select('id', 'name', 'deleted_at');
     }
 
     private function fields(array $data): array
