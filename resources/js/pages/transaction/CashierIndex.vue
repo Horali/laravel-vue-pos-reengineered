@@ -14,17 +14,28 @@ const CASH_ID = 1;
 // Product search
 const search = ref('');
 const results = ref([]);
+// '' (nothing to show), 'empty' (no product matches) or 'error' (the request failed).
+const searchStatus = ref('');
 let searchTimer;
 
 watch(search, (text) => {
     clearTimeout(searchTimer);
+    searchStatus.value = '';
     if (text.trim() === '') {
         results.value = [];
         return;
     }
     searchTimer = setTimeout(async () => {
-        const { data } = await http.get('product/search', { params: { search: text } });
-        if (search.value === text) results.value = data;
+        try {
+            const { data } = await http.get('product/search', { params: { search: text } });
+            if (search.value !== text) return;
+            results.value = data;
+            searchStatus.value = data.length ? '' : 'empty';
+        } catch {
+            if (search.value !== text) return;
+            results.value = [];
+            searchStatus.value = 'error';
+        }
     }, 250);
 });
 
@@ -158,6 +169,7 @@ async function processTransaction() {
                         type="search"
                         class="input py-2.5 pl-10"
                         placeholder="Cari kode atau nama produk, tekan Enter untuk menambah"
+                        aria-label="Cari produk"
                         autofocus
                         @keydown.enter.prevent="addFirstResult"
                     />
@@ -183,6 +195,14 @@ async function processTransaction() {
                             </button>
                         </li>
                     </ul>
+                    <p
+                        v-else-if="searchStatus"
+                        class="absolute z-10 mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-lg"
+                        :class="searchStatus === 'error' ? 'text-rose-600' : 'text-slate-500'"
+                        role="status"
+                    >
+                        {{ searchStatus === 'error' ? 'Pencarian gagal. Periksa koneksi lalu coba lagi.' : 'Produk tidak ditemukan.' }}
+                    </p>
                 </div>
             </div>
 
