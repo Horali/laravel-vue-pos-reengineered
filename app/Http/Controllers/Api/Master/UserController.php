@@ -65,8 +65,9 @@ class UserController extends Controller
             return response()->json(['message' => 'Pengguna sudah memiliki transaksi, jadi tidak bisa dihapus.'], 422);
         }
 
-        $user->delete();
+        // The file goes first, while this row still counts as one of its users (see ImageUpload::delete).
         ImageUpload::delete(self::FOLDER, $user->image_name);
+        $user->delete();
 
         return response()->json(['message' => 'Pengguna dihapus.']);
     }
