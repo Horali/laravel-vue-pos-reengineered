@@ -37,6 +37,15 @@ class ProductTest extends MasterTestCase
             ->assertJsonValidationErrors('code');
     }
 
+    public function test_store_rejects_the_code_of_a_deleted_product(): void
+    {
+        $this->deleteJson('/api/v1/product/'.Product::where('code', 'NIN1')->value('id'))->assertOk();
+
+        $this->postJson('/api/v1/product', $this->payload(['code' => 'NIN1', 'photo' => $this->photo()]))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['code' => 'Kode ini sudah dipakai produk lain, juga produk yang sudah dihapus.']);
+    }
+
     public function test_store_saves_slug_ppn_and_image(): void
     {
         $product = $this->post('/api/v1/product', $this->payload(['photo' => $this->photo()]), ['Accept' => 'application/json'])
