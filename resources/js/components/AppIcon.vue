@@ -2,6 +2,7 @@
 // Outline icons (24x24, stroke). Add a new icon by adding its path here.
 const paths = {
     home: 'M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10',
+    grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
     cart: 'M3 3h2l2.4 12.2a2 2 0 002 1.6h7.7a2 2 0 002-1.5L21 8H6M9 21a1 1 0 100-2 1 1 0 000 2zm9 0a1 1 0 100-2 1 1 0 000 2z',
     clock: 'M12 7v5l3 3M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
     archive: 'M4 7h16M5 7l1 13h12l1-13M9 11h6M3 4h18v3H3z',
