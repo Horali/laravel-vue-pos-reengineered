@@ -20,7 +20,7 @@ class CategoryController extends Controller
         // 10 by default, at most 100 (the product form loads all categories at once).
         $perPage = (int) $request->query('per_page', 10);
 
-        return Category::where('name', 'like', "%{$search}%")
+        return Category::whereContains('name', $search)
             ->latest('id')
             ->paginate($perPage > 0 ? min($perPage, 100) : 10);
     }

@@ -18,9 +18,9 @@ class UserController extends Controller
         $search = (string) $request->query('search', '');
 
         return User::where(fn ($query) => $query
-            ->where('name', 'like', "%{$search}%")
-            ->orWhere('username', 'like', "%{$search}%")
-            ->orWhere('email', 'like', "%{$search}%"))
+            ->whereContains('name', $search)
+            ->orWhereContains('username', $search)
+            ->orWhereContains('email', $search))
             ->latest('id')
             ->paginate(10);
     }

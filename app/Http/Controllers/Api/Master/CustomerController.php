@@ -24,8 +24,8 @@ class CustomerController extends Controller
         $search = (string) $request->query('search', '');
 
         return Customer::where(fn ($query) => $query
-            ->where('name', 'like', "%{$search}%")
-            ->orWhere('email', 'like', "%{$search}%"))
+            ->whereContains('name', $search)
+            ->orWhereContains('email', $search))
             ->latest('id')
             ->paginate(10);
     }
