@@ -17,10 +17,12 @@ class CategoryController extends Controller
     public function index(Request $request)
     {
         $search = (string) $request->query('search', '');
+        // 10 by default, at most 100 (the product form loads all categories at once).
+        $perPage = (int) $request->query('per_page', 10);
 
         return Category::where('name', 'like', "%{$search}%")
             ->latest('id')
-            ->paginate(min((int) $request->query('per_page', 10), 100));
+            ->paginate($perPage > 0 ? min($perPage, 100) : 10);
     }
 
     public function store(CategoryRequest $request): JsonResponse
