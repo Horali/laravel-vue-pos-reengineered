@@ -147,9 +147,9 @@ async function processTransaction() {
         </div>
     </div>
 
-    <div class="grid gap-6 xl:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <!-- Cart -->
-        <div class="card xl:col-span-2">
+        <div class="card min-w-0 xl:col-span-2">
             <div class="border-b border-slate-200 p-4">
                 <div class="relative">
                     <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400"><AppIcon name="search" /></span>
