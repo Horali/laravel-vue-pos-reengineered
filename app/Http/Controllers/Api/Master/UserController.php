@@ -60,6 +60,11 @@ class UserController extends Controller
             return response()->json(['message' => 'Anda tidak bisa menghapus akun sendiri.'], 422);
         }
 
+        // Orders keep their cashier (orders.user_id is a foreign key), so a user with orders stays.
+        if ($user->orders()->exists()) {
+            return response()->json(['message' => 'Pengguna sudah memiliki transaksi, jadi tidak bisa dihapus.'], 422);
+        }
+
         $user->delete();
         ImageUpload::delete(self::FOLDER, $user->image_name);
 
