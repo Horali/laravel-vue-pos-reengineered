@@ -2,6 +2,7 @@
 // Outline icons (24x24, stroke). Add a new icon by adding its path here.
 const paths = {
     home: 'M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10',
+    store: 'M3 9l1.5-5h15L21 9M3 9h18M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0M5 12v8h14v-8M10 20v-5h4v5',
     grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
     cart: 'M3 3h2l2.4 12.2a2 2 0 002 1.6h7.7a2 2 0 002-1.5L21 8H6M9 21a1 1 0 100-2 1 1 0 000 2zm9 0a1 1 0 100-2 1 1 0 000 2z',
     clock: 'M12 7v5l3 3M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
@@ -26,11 +27,11 @@ const paths = {
     download: 'M12 3v12M7 10l5 5 5-5M4 21h16',
 };
 
-defineProps({ name: { type: String, required: true } });
+defineProps({ name: { type: String, required: true }, size: { type: String, default: 'size-5' } });
 </script>
 
 <template>
-    <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg class="shrink-0" :class="size" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path :d="paths[name]" />
     </svg>
 </template>

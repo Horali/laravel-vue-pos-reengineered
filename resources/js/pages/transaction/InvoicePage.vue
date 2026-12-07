@@ -49,7 +49,7 @@ function print() {
     <div v-else id="invoice" class="card mx-auto max-w-3xl p-5 sm:p-8">
         <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-6">
             <div class="flex items-center gap-3">
-                <span class="flex size-10 items-center justify-center rounded-xl bg-brand-600 text-lg font-bold text-white">P</span>
+                <span class="flex size-10 items-center justify-center rounded-xl bg-brand-600 text-white"><AppIcon name="store" size="size-6" /></span>
                 <div>
                     <p class="text-lg font-semibold text-slate-900">POS Kasir</p>
                     <p class="text-xs text-slate-500">Invoice {{ order.invoice }}</p>

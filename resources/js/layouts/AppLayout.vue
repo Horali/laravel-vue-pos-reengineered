@@ -31,7 +31,7 @@ async function logout() {
             :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
         >
             <RouterLink :to="auth.homePath" class="flex h-16 items-center gap-3 px-6">
-                <span class="flex size-9 items-center justify-center rounded-xl bg-brand-600 font-bold text-white">P</span>
+                <span class="flex size-9 items-center justify-center rounded-xl bg-brand-600 text-white"><AppIcon name="store" /></span>
                 <span class="text-lg font-semibold text-white">POS Kasir</span>
             </RouterLink>
 
