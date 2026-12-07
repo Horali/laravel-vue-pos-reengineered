@@ -18,7 +18,7 @@ const today = new Intl.DateTimeFormat('id-ID', { dateStyle: 'full' }).format(new
 const shortcuts = computed(() => [
     { name: 'cashier.index', icon: 'cart', label: 'Transaksi Baru', description: 'Buka halaman kasir dan layani pembeli.' },
     { name: 'cashier.history', icon: 'clock', label: 'Riwayat Transaksi', description: 'Lihat transaksi Anda dan cetak ulang invoice.' },
-    ...(auth.isAdmin ? [{ name: 'admin.dashboard', icon: 'home', label: 'Dashboard', description: 'Ringkasan penjualan bulan ini.' }] : []),
+    ...(auth.isAdmin ? [{ name: 'admin.dashboard', icon: 'grid', label: 'Dashboard', description: 'Ringkasan penjualan bulan ini.' }] : []),
 ]);
 </script>
 

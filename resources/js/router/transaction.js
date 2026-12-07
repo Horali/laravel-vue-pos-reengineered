@@ -11,7 +11,7 @@ export default [
         path: '',
         name: 'home',
         component: () => import('@/pages/transaction/CashierHome.vue'),
-        meta: { title: 'Beranda', levels: CASHIER, owner: 'Half B' },
+        meta: { title: 'Beranda', levels: CASHIER, owner: 'Half B', menu: { section: 'Kasir', label: 'Beranda', icon: 'home', order: 5 } },
     },
     {
         path: 'transaksi',
@@ -36,7 +36,7 @@ export default [
         path: 'admin',
         name: 'admin.dashboard',
         component: () => import('@/pages/transaction/DashboardPage.vue'),
-        meta: { title: 'Dashboard', levels: ADMIN, owner: 'Half B', menu: { section: 'Admin', label: 'Dashboard', icon: 'home', order: 10 } },
+        meta: { title: 'Dashboard', levels: ADMIN, owner: 'Half B', menu: { section: 'Admin', label: 'Dashboard', icon: 'grid', order: 10 } },
     },
     {
         path: 'admin/transaksi',
