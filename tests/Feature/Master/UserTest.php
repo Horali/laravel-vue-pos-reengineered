@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Master;
 
+use App\Models\Product;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
@@ -86,5 +87,21 @@ class UserTest extends MasterTestCase
         $this->deleteJson("/api/v1/user/{$admin->id}")->assertUnprocessable();
         $this->deleteJson("/api/v1/user/{$kasir->id}")->assertOk();
         $this->assertDatabaseMissing('users', ['id' => $kasir->id]);
+    }
+
+    public function test_destroy_keeps_a_user_who_has_orders(): void
+    {
+        $kasir = User::where('username', 'kasir')->first();
+        $product = Product::where('code', 'TAB1')->first();
+
+        $this->actingAs($kasir, 'sanctum')
+            ->postJson('/api/v1/transaction/new', ['cart' => [['id' => $product->id, 'quantity' => 1]], 'bayar' => 100000])
+            ->assertCreated();
+
+        $this->actingAs(User::where('username', 'admin')->first(), 'sanctum')
+            ->deleteJson("/api/v1/user/{$kasir->id}")
+            ->assertUnprocessable()
+            ->assertJsonPath('message', 'Pengguna sudah memiliki transaksi, jadi tidak bisa dihapus.');
+        $this->assertDatabaseHas('users', ['id' => $kasir->id]);
     }
 }
